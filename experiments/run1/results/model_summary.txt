@@ -1,0 +1,51 @@
+--- Model architecture ---
+EmotionClassifier(
+  (cnn_layers): Sequential(
+    (0): Conv1d(40, 128, kernel_size=(5,), stride=(1,), padding=same)
+    (1): ReLU()
+    (2): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+    (3): MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (4): Conv1d(128, 256, kernel_size=(3,), stride=(1,), padding=same)
+    (5): ReLU()
+    (6): BatchNorm1d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+    (7): MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+  )
+  (cnn_dropout): Dropout(p=0.0, inplace=False)
+  (gru): GRU(256, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (classifier): Sequential(
+    (0): Linear(in_features=256, out_features=64, bias=True)
+    (1): ReLU()
+    (2): Dropout(p=0.5, inplace=False)
+    (3): Linear(in_features=64, out_features=6, bias=True)
+  )
+)
+
+--- Hyperparameters ---
+name: run1
+batch_size: 64
+lr: 0.001
+epochs: 20
+cnn_dropout: 0.0
+fc_dropout: 0.5
+
+--- Final training metrics ---
+Training loss: 0.1304
+Validation loss: 0.6184
+Training accuracy: 95.51%
+Validation accuracy: 83.80%
+
+--- Test set evaluation ---
+Test accuracy: 82.63%
+
+              precision    recall  f1-score   support
+
+       anger       0.88      0.88      0.88       500
+     disgust       0.81      0.80      0.80       500
+        fear       0.78      0.83      0.80       500
+       happy       0.89      0.80      0.84       500
+     neutral       0.89      0.86      0.87       500
+         sad       0.73      0.80      0.76       500
+
+    accuracy                           0.83      3000
+   macro avg       0.83      0.83      0.83      3000
+weighted avg       0.83      0.83      0.83      3000
