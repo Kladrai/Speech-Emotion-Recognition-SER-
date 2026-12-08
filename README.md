@@ -16,9 +16,9 @@ Classifying short speech clips into six emotions (anger, disgust, fear, happy, n
 
 | Run | What changed | Test accuracy |
 |---|---|---|
-| run1 | baseline, batch size 64, 20 epochs | 83.83% |
-| run2 | more dropout, batch size 32, 20 epochs | 81.57% |
-| run3 | same as run2, 40 epochs | 84.60% |
+| run1 | baseline, batch size 64, 20 epochs | 82.63% |
+| run2 | more dropout, batch size 32, 20 epochs | 78.47% |
+| run3 | same as run2, 40 epochs | 83.73% |
 
 Numbers are from my original runs. Details, per-emotion scores and caveats (including possible leakage between augmented copies of the same clip) are in [results/README.md](results/README.md).
 
